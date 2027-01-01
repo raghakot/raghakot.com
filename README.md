@@ -12,7 +12,7 @@ Open <http://127.0.0.1:8000/>. The page also works when opening `index.html` dir
 
 - `index.html` contains the profile, publications, highlights, and patents.
 - `styles.css` contains the palette, shared layouts, responsive rules, and print styles.
-- `script.js` marks the current navigation section and expands the archive for printing.
+- `script.js` marks the current navigation section and remembers the selected appearance.
 - `fonts/` contains the local fonts and their licenses; `favicon.svg` contains the tab icon.
 
 Cloudflare Pages reads `_headers` to revalidate HTML, CSS, and JavaScript on each

@@ -1,7 +1,31 @@
 (() => {
+    const appearance = document.querySelector('.appearance');
+    const picker = appearance.querySelector('select');
+    const themeColors = document.querySelectorAll('meta[name="theme-color"]');
+
+    function syncThemeColor() {
+        const background = getComputedStyle(document.body).backgroundColor;
+        for (const meta of themeColors) meta.content = background;
+    }
+
+    picker.value = document.documentElement.dataset.theme || 'system';
+    picker.addEventListener('change', () => {
+        const theme = picker.value;
+        document.documentElement.dataset.theme = theme;
+        syncThemeColor();
+        try {
+            if (theme === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', theme);
+        } catch {
+            // The current page can still use the choice without persistence.
+        }
+    });
+    appearance.hidden = false;
+    syncThemeColor();
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncThemeColor);
+
     const header = document.querySelector('.site-header');
     const main = document.querySelector('main');
-    const archive = document.querySelector('.earlier-highlights');
     const sectionLinks = [...document.querySelectorAll('.page-nav a')];
     const sections = sectionLinks.map(link => document.querySelector(link.hash));
     let framePending = false;
@@ -48,20 +72,9 @@
     window.addEventListener('hashchange', scheduleSectionUpdate);
     window.addEventListener('resize', scheduleSectionUpdate);
     window.addEventListener('pageshow', scheduleSectionUpdate);
-    archive.addEventListener('toggle', scheduleSectionUpdate);
 
     if ('ResizeObserver' in window) {
         new ResizeObserver(scheduleSectionUpdate).observe(main);
     }
     updateCurrentSection();
-
-    // Print the complete archive, then restore the reader's screen state.
-    let archiveWasOpen = archive.open;
-    window.addEventListener('beforeprint', () => {
-        archiveWasOpen = archive.open;
-        archive.open = true;
-    });
-    window.addEventListener('afterprint', () => {
-        archive.open = archiveWasOpen;
-    });
 })();
