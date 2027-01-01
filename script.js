@@ -19,7 +19,13 @@
         }
 
         if (atBottom) {
-            currentSection = sections[sections.length - 1];
+            // On tall screens, several anchors can share the last scroll position.
+            const target = document.querySelector('section:target');
+            if (target && target.getBoundingClientRect().top >= header.offsetHeight - 2) {
+                currentSection = target;
+            } else if (window.scrollY > 0) {
+                currentSection = sections[sections.length - 1];
+            }
         }
 
         for (const link of sectionLinks) {
@@ -39,6 +45,7 @@
     }
 
     window.addEventListener('scroll', scheduleSectionUpdate, { passive: true });
+    window.addEventListener('hashchange', scheduleSectionUpdate);
     window.addEventListener('resize', scheduleSectionUpdate);
     window.addEventListener('pageshow', scheduleSectionUpdate);
     archive.addEventListener('toggle', scheduleSectionUpdate);
