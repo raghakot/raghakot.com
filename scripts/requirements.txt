@@ -1,3 +1,5 @@
 scholarly
+# scholarly 1.7.x imports bibtexparser.bibdatabase, removed in 2.x.
+bibtexparser<2
 # scholarly 1.7.x uses httpx.Client(proxies=...), removed in httpx 0.28.
 httpx<0.28
