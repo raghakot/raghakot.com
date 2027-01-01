@@ -27,3 +27,11 @@
 /viral-video.html
   Cache-Control: no-store
   X-Robots-Tag: noindex, nofollow
+
+/coast
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+
+/coast.html
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
