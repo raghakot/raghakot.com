@@ -264,7 +264,7 @@ h1 {
     text-decoration: none;
 }
 
-.profile-links a span[aria-hidden], .aside-link span, .site-footer a span {
+.profile-links a span[aria-hidden], .aside-link span {
     color: var(--accent);
     font-size: 0.8125rem;
 }
@@ -457,37 +457,6 @@ h2 {
     padding: 12px 0 5px;
 }
 
-.site-footer {
-    display: flex;
-    justify-content: space-between;
-    gap: 24px;
-    border-top: 1px solid var(--rule);
-    padding: 25px 0 35px;
-    color: var(--muted);
-    font-size: 0.8125rem;
-}
-
-.site-footer p {
-    padding-top: 12px;
-}
-
-.site-footer p span {
-    color: var(--body);
-}
-
-.site-footer a {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 44px;
-    white-space: nowrap;
-    text-decoration: none;
-}
-
-.site-footer a:hover {
-    text-decoration: underline;
-}
-
 @media (prefers-reduced-motion: no-preference) {
     html {
         scroll-behavior: smooth;
@@ -579,7 +548,7 @@ h2 {
         font-size: 0.8125rem;
     }
 
-    .publication-meta, .news-date, .site-footer {
+    .publication-meta, .news-date {
         font-size: 0.75rem;
     }
 
@@ -594,11 +563,6 @@ h2 {
 
     .news-list p {
         font-size: 0.875rem;
-    }
-
-    .site-footer {
-        gap: 1rem;
-        padding-bottom: 1.5rem;
     }
 }
 
@@ -618,7 +582,7 @@ h2 {
         background: white;
     }
 
-    .site-header, .skip-link, .site-footer a,
+    .site-header, .skip-link,
     .publication-title::after, h3 a::after, .earlier-highlights summary {
         display: none;
     }
@@ -657,9 +621,5 @@ h2 {
 
     .earlier-highlights[open] .news-list {
         padding: 1.3125rem 0 0;
-    }
-
-    .site-footer {
-        padding: 8px 0;
     }
 }
