@@ -1,28 +1,38 @@
 (() => {
     const appearance = document.querySelector('.appearance');
-    const picker = appearance.querySelector('select');
+    const root = document.documentElement;
+    const prefersDark = matchMedia('(prefers-color-scheme: dark)');
     const themeColors = document.querySelectorAll('meta[name="theme-color"]');
 
-    function syncThemeColor() {
+    function systemTheme() {
+        return prefersDark.matches ? 'dark' : 'light';
+    }
+
+    function syncAppearance() {
+        const dark = (root.dataset.theme || systemTheme()) === 'dark';
+        appearance.setAttribute('aria-pressed', String(dark));
+        appearance.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
         const background = getComputedStyle(document.body).backgroundColor;
         for (const meta of themeColors) meta.content = background;
     }
 
-    picker.value = document.documentElement.dataset.theme || 'system';
-    picker.addEventListener('change', () => {
-        const theme = picker.value;
-        document.documentElement.dataset.theme = theme;
-        syncThemeColor();
+    appearance.addEventListener('click', () => {
+        const current = root.dataset.theme || systemTheme();
+        const next = current === 'dark' ? 'light' : 'dark';
+        // Switching back to the device's theme restores automatic changes.
+        if (next === systemTheme()) delete root.dataset.theme;
+        else root.dataset.theme = next;
+        syncAppearance();
         try {
-            if (theme === 'system') localStorage.removeItem('theme');
-            else localStorage.setItem('theme', theme);
+            if (root.dataset.theme) localStorage.setItem('theme', next);
+            else localStorage.removeItem('theme');
         } catch {
             // The current page can still use the choice without persistence.
         }
     });
+    prefersDark.addEventListener('change', syncAppearance);
+    syncAppearance();
     appearance.hidden = false;
-    syncThemeColor();
-    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncThemeColor);
 
     const header = document.querySelector('.site-header');
     const main = document.querySelector('main');
